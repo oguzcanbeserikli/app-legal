@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motorville</title>
+<style>
+:root{color-scheme:light}
+body{margin:0;background:#f6f3ec;color:#1c1b18;font:17px/1.6 -apple-system,"Avenir Next",system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:28px 20px 64px}
+h1{font-size:32px;line-height:1.15;margin:0 0 4px}
+h2{font-size:20px;margin:28px 0 6px}
+p,ul{margin:0 0 12px}ul{padding-left:22px}li{margin-bottom:4px}
+a{color:#1b4fc4}
+.d{color:#5d5a52}
+nav{display:flex;gap:8px;margin:0 0 24px}
+nav button{font:inherit;font-weight:600;padding:6px 16px;border-radius:20px;border:1px solid #bdb6a5;background:#fff;color:#1c1b18;min-height:44px}
+nav button[aria-pressed=true]{background:#1c1b18;color:#fff;border-color:#1c1b18}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45;margin:0 0 14px}th,td{text-align:left;vertical-align:top;padding:9px 10px 9px 0;border-top:1px solid #d9d3c4}thead th{border-top:0;color:#5d5a52;font-weight:600}tbody th{width:24%;font-weight:600}td:last-child{width:32%}
+@media(max-width:560px){thead{display:none}table,tbody,tr,th,td{display:block;width:auto!important}tr{border-top:1px solid #d9d3c4;padding:10px 0}th,td{border:0;padding:0 0 4px}td::before{content:attr(data-h) ': ';color:#5d5a52}}
+section[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<nav><button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="tr" aria-pressed="false">Türkçe</button></nav>
+<section id="en">
+<h1>Motorville</h1>
+<p class="d">A car garage game for iPhone and iPad. Fix cars, tune them and race them. Help and answers are below.</p>
+<h2>Contact</h2>
+<p>Write to <a href="mailto:ogb02@hotmail.com">ogb02@hotmail.com</a>. Tell us your iPhone or iPad model, iOS version and what happened, and add a screenshot if you can.</p>
+<h2>I bought something and it is not there</h2>
+<p>Keep the game open for a minute with an internet connection; gems arrive as soon as Apple confirms the purchase. If they do not, write to us with the date of the purchase.</p>
+<h2>How do I restore my purchases?</h2>
+<p>Open Settings in the game and tap <b>Restore</b>. Use the same Apple Account you bought with. Gems are used up when you spend them, so they cannot be restored.</p>
+<h2>Where is my progress kept?</h2>
+<p>On your device, with a copy on our server. If you delete the game and install it again on the same device, your garage comes back by itself. On a new device it comes back when you use the same Apple Account and iCloud Keychain is on.</p>
+<h2>How do I delete my data?</h2>
+<p>Open Settings in the game and choose to delete your profile, or write to us.</p>
+<h2>Refunds</h2>
+<p>Apple takes the payment and decides on refunds. You can ask for one at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
+<h2>Legal</h2>
+<p><a href="../privacy/">Privacy Policy</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (Apple Standard EULA)</a></p>
+</section>
+<section id="tr" lang="tr" hidden>
+<h1>Motorville</h1>
+<p class="d">iPhone ve iPad için araba garajı oyunu. Arabaları tamir et, modifiye et, yarıştır. Yardım ve cevaplar aşağıda.</p>
+<h2>İletişim</h2>
+<p><a href="mailto:ogb02@hotmail.com">ogb02@hotmail.com</a> adresine yaz. iPhone ya da iPad modelini, iOS sürümünü ve ne olduğunu anlat; varsa ekran görüntüsü ekle.</p>
+<h2>Satın aldım ama gelmedi</h2>
+<p>Oyunu internet varken bir dakika açık tut; Apple satın alımı onaylayınca elmasların eklenir. Gelmezse satın alım tarihini yazıp bize ulaş.</p>
+<h2>Satın alımlarımı nasıl geri yüklerim?</h2>
+<p>Oyundaki Ayarlar’a girip <b>Geri yükle</b> düğmesine bas. Satın alırken kullandığın Apple hesabıyla giriş yapmış olmalısın. Elmaslar harcanınca biter, geri yüklenemez.</p>
+<h2>İlerlemem nerede saklanıyor?</h2>
+<p>Cihazında, bir kopyası da sunucumuzda. Oyunu silip aynı cihaza yeniden kurarsan garajın kendiliğinden geri gelir. Yeni cihazda da aynı Apple hesabını kullanıyorsan ve iCloud Anahtar Zinciri açıksa geri gelir.</p>
+<h2>Verilerimi nasıl silerim?</h2>
+<p>Oyundaki Ayarlar’dan profilini silebilirsin ya da bize yaz.</p>
+<h2>İade</h2>
+<p>Ödemeyi Apple alır, iadeye de Apple karar verir. <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a> adresinden iade isteyebilirsin.</p>
+<h2>Yasal</h2>
+<p><a href="../privacy/">Gizlilik Politikası</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Kullanım Koşulları (Apple)</a></p>
+</section>
+</main>
+<script>
+const b=[...document.querySelectorAll('nav button')];
+const ac=l=>{b.forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===l));document.getElementById('en').hidden=l!=='en';document.getElementById('tr').hidden=l!=='tr';document.documentElement.lang=l};
+b.forEach(x=>x.onclick=()=>ac(x.dataset.l));if((navigator.language||'').startsWith('tr'))ac('tr');
+</script>
+</body>
+</html>
